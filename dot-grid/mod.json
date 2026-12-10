@@ -1,0 +1,68 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.11",
+  "id": "dot-grid",
+  "title": "I want dot-grid paper instead of the grid lines, like a bullet journal: a…",
+  "app": "excalidraw/excalidraw",
+  "upstream": "https://github.com/excalidraw/excalidraw.git",
+  "base": {
+    "ref": "v0.18.0",
+    "sha": "817d8c553c3389650f8b4503984a6d4a5d2f0c11"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "dots-drawn",
+      "run": "node \"$APEX_CHECKS/grid.mjs\" dots",
+      "timeout": 300
+    },
+    {
+      "name": "lines-unchanged",
+      "run": "node \"$APEX_CHECKS/grid.mjs\" lines",
+      "timeout": 300
+    }
+  ],
+  "files": [
+    "packages/excalidraw/actions/actionToggleGridType.tsx",
+    "packages/excalidraw/actions/index.ts",
+    "packages/excalidraw/actions/types.ts",
+    "packages/excalidraw/appState.ts",
+    "packages/excalidraw/components/App.tsx",
+    "packages/excalidraw/components/CommandPalette/CommandPalette.tsx",
+    "packages/excalidraw/components/canvases/StaticCanvas.tsx",
+    "packages/excalidraw/data/restore.ts",
+    "packages/excalidraw/locales/en.json",
+    "packages/excalidraw/renderer/staticScene.ts",
+    "packages/excalidraw/types.ts"
+  ],
+  "guards": [
+    "lines-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "dots-drawn"
+    ],
+    "guards": [
+      "lines-unchanged"
+    ],
+    "on": {
+      "version": "v0.18.0",
+      "commit": "817d8c553c3389650f8b4503984a6d4a5d2f0c11",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-10"
+    }
+  },
+  "setup": {
+    "install": "corepack yarn install --frozen-lockfile",
+    "test": "node_modules/.bin/vitest run",
+    "hints": [
+      "package.json has a build script (yarn --cwd ./excalidraw-app build). If the app must be built before it runs: apex config build \"npm run build\""
+    ],
+    "run": "node_modules/.bin/http-server ../build/app -p 3000 -a 127.0.0.1 -c-1",
+    "build": "cd excalidraw-app && VITE_APP_DISABLE_SENTRY=true VITE_APP_DISABLE_PREVENT_UNLOAD=true ../node_modules/.bin/vite build --outDir \"$APEX_BUILD/app\" --emptyOutDir"
+  },
+  "hash": "c400d614c6167f52d995ed414d2498f0b0a89325a20151cf948f6190d3b6dc7f"
+}

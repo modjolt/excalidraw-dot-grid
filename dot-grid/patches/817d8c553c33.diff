@@ -1,0 +1,267 @@
+diff --git a/packages/excalidraw/actions/actionToggleGridType.tsx b/packages/excalidraw/actions/actionToggleGridType.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..292b1f266fc1e6a2e8f68554c4057929b17b3c96
+--- /dev/null
++++ b/packages/excalidraw/actions/actionToggleGridType.tsx
+@@ -0,0 +1,37 @@
++import { register } from "./register";
++import type { AppState } from "../types";
++import { gridIcon } from "../components/icons";
++import { CaptureUpdateAction } from "../store";
++
++/**
++ * Switches the grid between lines (the default) and dots, like dot-grid paper.
++ * Turning dots on also shows the grid; turning them off goes back to lines.
++ */
++export const actionToggleGridType = register({
++  name: "gridType",
++  icon: gridIcon,
++  keywords: ["dots", "dotted", "grid", "paper", "bullet journal"],
++  label: "labels.toggleDotGrid",
++  viewMode: true,
++  trackEvent: {
++    category: "canvas",
++    predicate: (appState) => appState.gridType === "dots",
++  },
++  perform(elements, appState) {
++    const dots = !this.checked!(appState);
++    return {
++      appState: {
++        ...appState,
++        gridType: dots ? "dots" : "lines",
++        gridModeEnabled: dots ? true : appState.gridModeEnabled,
++        objectsSnapModeEnabled: dots ? false : appState.objectsSnapModeEnabled,
++      },
++      captureUpdate: CaptureUpdateAction.EVENTUALLY,
++    };
++  },
++  checked: (appState: AppState) =>
++    appState.gridModeEnabled && appState.gridType === "dots",
++  predicate: (element, appState, props) => {
++    return props.gridModeEnabled === undefined;
++  },
++});
+diff --git a/packages/excalidraw/actions/index.ts b/packages/excalidraw/actions/index.ts
+index a556bfbeaf5b98002ef0dd3f3ce56eac35965d8d..44c2ab90b68fe18cdba64a6e241b263b2dd5e5f5 100644
+--- a/packages/excalidraw/actions/index.ts
++++ b/packages/excalidraw/actions/index.ts
+@@ -78,6 +78,7 @@ export {
+ } from "./actionClipboard";
+ 
+ export { actionToggleGridMode } from "./actionToggleGridMode";
++export { actionToggleGridType } from "./actionToggleGridType";
+ export { actionToggleZenMode } from "./actionToggleZenMode";
+ export { actionToggleObjectsSnapMode } from "./actionToggleObjectsSnapMode";
+ 
+diff --git a/packages/excalidraw/actions/types.ts b/packages/excalidraw/actions/types.ts
+index 71ac9f4ab48cf7832d09f268965d1f0a4f10a4d7..7fbeec981c737f9b9df58b591f6f8187d7be8593 100644
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -55,6 +55,7 @@ export type ActionName =
+   | "selectAll"
+   | "pasteStyles"
+   | "gridMode"
++  | "gridType"
+   | "zenMode"
+   | "objectsSnapMode"
+   | "stats"
+diff --git a/packages/excalidraw/appState.ts b/packages/excalidraw/appState.ts
+index 644949e7c8d69385dc1c0f1dc31982752756a790..af8fafb8a1d8d2de01943ec39de73cbfbfcd50a4 100644
+--- a/packages/excalidraw/appState.ts
++++ b/packages/excalidraw/appState.ts
+@@ -64,6 +64,7 @@ export const getDefaultAppState = (): Omit<
+     gridSize: DEFAULT_GRID_SIZE,
+     gridStep: DEFAULT_GRID_STEP,
+     gridModeEnabled: false,
++    gridType: "lines",
+     isBindingEnabled: true,
+     defaultSidebarDockedPreference: false,
+     isLoading: false,
+@@ -184,6 +185,7 @@ const APP_STATE_STORAGE_CONF = (<
+   gridSize: { browser: true, export: true, server: true },
+   gridStep: { browser: true, export: true, server: true },
+   gridModeEnabled: { browser: true, export: true, server: true },
++  gridType: { browser: true, export: true, server: true },
+   height: { browser: false, export: false, server: false },
+   isBindingEnabled: { browser: false, export: false, server: false },
+   defaultSidebarDockedPreference: {
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index dc6d287828118f7a88a448142ca2b71472738977..d897b93db633c164dfa41e6cf0655af6158969f9 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -26,6 +26,7 @@ import {
+   actionSendBackward,
+   actionSendToBack,
+   actionToggleGridMode,
++  actionToggleGridType,
+   actionToggleStats,
+   actionToggleZenMode,
+   actionUnbindText,
+@@ -10841,6 +10842,7 @@ class App extends React.Component<AppProps, AppState> {
+         return [
+           ...options,
+           actionToggleGridMode,
++          actionToggleGridType,
+           actionToggleZenMode,
+           actionToggleViewMode,
+           actionToggleStats,
+@@ -10858,6 +10860,7 @@ class App extends React.Component<AppProps, AppState> {
+         actionUnlockAllElements,
+         CONTEXT_MENU_SEPARATOR,
+         actionToggleGridMode,
++        actionToggleGridType,
+         actionToggleObjectsSnapMode,
+         actionToggleZenMode,
+         actionToggleViewMode,
+diff --git a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+index cc3c782c4f5d4fb87668e1cbd85736fdbc80e115..4e7b8675807ce2a954cb6c5465327fdf6ea7de8e 100644
+--- a/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
++++ b/packages/excalidraw/components/CommandPalette/CommandPalette.tsx
+@@ -320,6 +320,7 @@ function CommandPaletteInner({
+         actionManager.actions.zenMode,
+         actionManager.actions.viewMode,
+         actionManager.actions.gridMode,
++        actionManager.actions.gridType,
+         actionManager.actions.objectsSnapMode,
+         actionManager.actions.toggleShortcuts,
+         actionManager.actions.selectAll,
+diff --git a/packages/excalidraw/components/canvases/StaticCanvas.tsx b/packages/excalidraw/components/canvases/StaticCanvas.tsx
+index 9185bdd5c13d4c4c7d0d1b1c04e11381d7ba07d2..05633dd6c7c731a42a7c61ce8552ce65d88368ef 100644
+--- a/packages/excalidraw/components/canvases/StaticCanvas.tsx
++++ b/packages/excalidraw/components/canvases/StaticCanvas.tsx
+@@ -104,6 +104,7 @@ const getRelevantAppStateProps = (
+   selectedElementsAreBeingDragged: appState.selectedElementsAreBeingDragged,
+   gridSize: appState.gridSize,
+   gridStep: appState.gridStep,
++  gridType: appState.gridType,
+   frameRendering: appState.frameRendering,
+   selectedElementIds: appState.selectedElementIds,
+   frameToHighlight: appState.frameToHighlight,
+diff --git a/packages/excalidraw/data/restore.ts b/packages/excalidraw/data/restore.ts
+index c4e45b025a073f9ff9af1e3fedb322862c25a4cd..983a8a80461c29085481a0408020a1e8cb769860 100644
+--- a/packages/excalidraw/data/restore.ts
++++ b/packages/excalidraw/data/restore.ts
+@@ -745,6 +745,7 @@ export const restoreAppState = (
+     gridStep: getNormalizedGridStep(
+       isFiniteNumber(appState.gridStep) ? appState.gridStep : DEFAULT_GRID_STEP,
+     ),
++    gridType: appState.gridType === "dots" ? "dots" : "lines",
+     editingFrame: null,
+   };
+ };
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797055cb82462fe84e37b1473c260cbce3cb..53e0bc0e2dee0696a81f45d92600b08c99ab29f3 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -96,6 +96,7 @@
+     "ungroup": "Ungroup selection",
+     "collaborators": "Collaborators",
+     "toggleGrid": "Toggle grid",
++    "toggleDotGrid": "Dot grid",
+     "addToLibrary": "Add to library",
+     "removeFromLibrary": "Remove from library",
+     "libraryLoadingMessage": "Loading library…",
+diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
+index 90ed8af430ca94b9eb0b0f04c7016075327fcb01..78ff53ddcae845353c611ed56927863449209d1a 100644
+--- a/packages/excalidraw/renderer/staticScene.ts
++++ b/packages/excalidraw/renderer/staticScene.ts
+@@ -109,6 +109,69 @@ const strokeGrid = (
+   context.restore();
+ };
+ 
++const GridDotColor = {
++  Bold: "#b8b8b8",
++  Regular: "#c8c8c8",
++} as const;
++
++/** dot-grid paper: a dot at every grid intersection instead of lines */
++const strokeDotGrid = (
++  context: CanvasRenderingContext2D,
++  /** grid cell pixel size */
++  gridSize: number,
++  /** every gridStep-th dot is drawn larger; 1 disables the larger dots */
++  gridStep: number,
++  scrollX: number,
++  scrollY: number,
++  zoom: Zoom,
++  width: number,
++  height: number,
++) => {
++  const offsetX = (scrollX % gridSize) - gridSize;
++  const offsetY = (scrollY % gridSize) - gridSize;
++
++  const actualGridSize = gridSize * zoom.value;
++
++  // dot sizes in screen pixels, converted to scene units (the context is zoomed)
++  const regularRadius = 1.25 / zoom.value;
++  const boldRadius = 2 / zoom.value;
++
++  context.save();
++
++  const regular = new Path2D();
++  const bold = new Path2D();
++  const addDot = (path: Path2D, x: number, y: number, r: number) => {
++    path.moveTo(x + r, y);
++    path.arc(x, y, r, 0, Math.PI * 2);
++  };
++
++  for (let x = offsetX; x < offsetX + width + gridSize * 2; x += gridSize) {
++    const isBoldX =
++      gridStep > 1 && Math.round(x - scrollX) % (gridStep * gridSize) === 0;
++    for (let y = offsetY; y < offsetY + height + gridSize * 2; y += gridSize) {
++      const isBoldY =
++        gridStep > 1 && Math.round(y - scrollY) % (gridStep * gridSize) === 0;
++      const isBold = isBoldX && isBoldY;
++      // like the lines: don't render regular dots when zoomed out so far
++      // that they would turn into a grey wash
++      if (!isBold && actualGridSize < 10) {
++        continue;
++      }
++      if (isBold) {
++        addDot(bold, x, y, boldRadius);
++      } else {
++        addDot(regular, x, y, regularRadius);
++      }
++    }
++  }
++
++  context.fillStyle = GridDotColor.Regular;
++  context.fill(regular);
++  context.fillStyle = GridDotColor.Bold;
++  context.fill(bold);
++  context.restore();
++};
++
+ const frameClip = (
+   frame: ExcalidrawFrameLikeElement,
+   context: CanvasRenderingContext2D,
+@@ -241,7 +304,7 @@ const _renderStaticScene = ({
+ 
+   // Grid
+   if (renderGrid) {
+-    strokeGrid(
++    (appState.gridType === "dots" ? strokeDotGrid : strokeGrid)(
+       context,
+       appState.gridSize,
+       appState.gridStep,
+diff --git a/packages/excalidraw/types.ts b/packages/excalidraw/types.ts
+index 0562736cd0070a8188b1c1788a149cbe24f6145f..6abc038394c4cacdbf162c699f7a76578610e62f 100644
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -182,6 +182,7 @@ export type StaticCanvasAppState = Readonly<
+     selectedElementsAreBeingDragged: AppState["selectedElementsAreBeingDragged"];
+     gridSize: AppState["gridSize"];
+     gridStep: AppState["gridStep"];
++    gridType: AppState["gridType"];
+     frameRendering: AppState["frameRendering"];
+     currentHoveredFontFamily: AppState["currentHoveredFontFamily"];
+     hoveredElementIds: AppState["hoveredElementIds"];
+@@ -361,6 +362,8 @@ export interface AppState {
+   gridSize: number;
+   gridStep: number;
+   gridModeEnabled: boolean;
++  /** how the grid is drawn: lines (default) or dots, like dot-grid paper */
++  gridType: "lines" | "dots";
+   viewModeEnabled: boolean;
+ 
+   /** top-most selected groups (i.e. does not include nested groups) */
