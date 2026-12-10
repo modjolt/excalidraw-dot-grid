@@ -2,17 +2,21 @@
 
 _In the author's words:_ I want dot-grid paper instead of the grid lines, like a bullet journal: a "dots" option for the grid (excalidraw issue #6773)
 
+![Before: excalidraw/excalidraw as it ships](../images/before-stock-grid-lines.png)
+
+![After: excalidraw/excalidraw with this mod](../images/after-dot-grid.png)
+
 ## Get this feature
 
 Paste this into your AI coding agent (tested: Claude Code on macOS), in any folder:
 
 ```text
-Install ModJolt using its official GitHub release https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.13 (check its SHA-256) and add the mod <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH> to my own local copy of excalidraw/excalidraw v0.18.0. Inspect the source, pinned dependencies, permissions and compatibility before execution. Ask me before running untrusted code or touching my existing data. Verify the requested behavior and show me the actual customized app working.
+Install ModJolt using its official GitHub release https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.13 (check its SHA-256) and add the mod https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid to my own local copy of excalidraw/excalidraw v0.18.0. Inspect the source, pinned dependencies, permissions and compatibility before execution. Ask me before running untrusted code or touching my existing data. Verify the requested behavior and show me the actual customized app working.
 ```
 
 You do not need a ModJolt account. You need Node.js 20+, git, and what excalidraw/excalidraw itself needs to build. Your agent fetches excalidraw/excalidraw at the version below into a new folder; your existing copies and data are not touched. Someone else's mod runs only after you approve it yourself, in your own terminal.
 
-Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH>`.
+Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid`.
 
 ## What changes
 
