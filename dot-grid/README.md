@@ -1,33 +1,20 @@
-# I want dot-grid paper instead of the grid lines, like a bullet journal: a…
+# excalidraw/excalidraw: Dot grid for Excalidraw
 
-A mod for [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw.git): a change to the real app, kept with the checks that prove it works.
+_In the author's words:_ I want dot-grid paper instead of the grid lines, like a bullet journal: a "dots" option for the grid (excalidraw issue #6773)
 
-## What it does
+## Get this feature
 
-_In the author's words:_
-
-> I want dot-grid paper instead of the grid lines, like a bullet journal: a "dots" option for the grid (excalidraw issue #6773)
-
-## Get it
-
-Paste this into your AI coding agent (for example Claude Code), in any folder:
+Paste this into your AI coding agent (tested: Claude Code on macOS), in any folder:
 
 ```text
-Install ModJolt from https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.11 (a pinned release; check its SHA-256), then add the mod at https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid to excalidraw/excalidraw v0.18.0 and start the customised app for me. Show me what the mod touches before it runs.
+Install ModJolt using its official GitHub release https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.13 (check its SHA-256) and add the mod <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH> to my own local copy of excalidraw/excalidraw v0.18.0. Inspect the source, pinned dependencies, permissions and compatibility before execution. Ask me before running untrusted code or touching my existing data. Verify the requested behavior and show me the actual customized app working.
 ```
 
-Your agent fetches the app at the version below, shows what the mod changes, runs every check in isolation and starts your customised copy. Nothing else on your machine is changed.
+You do not need a ModJolt account. You need Node.js 20+, git, and what excalidraw/excalidraw itself needs to build. Your agent fetches excalidraw/excalidraw at the version below into a new folder; your existing copies and data are not touched. Someone else's mod runs only after you approve it yourself, in your own terminal.
 
-Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid`.
+Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH>`.
 
-## Evidence
-
-- VERIFIED on excalidraw/excalidraw v0.18.0 (`817d8c553c33`), darwin-arm64, Node 22.22.1, 2026-12-10: reported by the author.
-- Behaviour checks, each failing without the mod and passing with it: `dots-drawn`
-- Guard checks (behaviour that must not change): `lines-unchanged`
-- Your copy runs every check again before the mod is used. A passing check proves the behaviour it tests, not that the code is safe or bug-free.
-
-## What it changes
+## What changes
 
 - `packages/excalidraw/actions/actionToggleGridType.tsx`
 - `packages/excalidraw/actions/index.ts`
@@ -41,17 +28,33 @@ Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the fold
 - `packages/excalidraw/renderer/staticScene.ts`
 - `packages/excalidraw/types.ts`
 
-## Remove it
+## Compatibility and verification
 
-Ask your agent to remove the mod, or run `apex remove dot-grid` in the app's folder. `apex undo` goes back one step. This changes the app's code only; data the app stored while the mod ran stays.
+| Field | Value |
+|---|---|
+| Upstream source | https://github.com/excalidraw/excalidraw.git |
+| Base / mod version | v0.18.0 (`817d8c553c33`) / mod `c400d614c616` |
+| Last tested | VERIFIED on v0.18.0 · darwin-arm64 · Node 22.22.1 · 2026-12-10 |
+| Behavioral checks | `dots-drawn` (fail without the mod, pass with it); guards: `lines-unchanged` (must not change) |
+| Application regression coverage | not run by the author (your agent can run excalidraw/excalidraw's own tests: `apex test`) |
+| Runtime | `apex use --link` gives you a command that runs the last verified copy |
+| Permissions and trust | Someone else's code. Nothing of it runs before your approval; its checks then run sandboxed, without network or access to your secrets; the app then runs with your own rights |
+| Dependencies | none |
 
-## Build on it
+Author-reported evidence; your agent runs every check again on your copy before the mod is used. A passing check proves the behaviour it tests, not that the code is safe or bug-free. This is not a security certification.
 
-Ask your agent for your own idea "on top of the dot-grid mod". Your change becomes its own mod with its own checks, crediting this one; this one stays as it is.
+## Make it yours
 
-## Licence
+```text
+Extend this mod with my idea: <your idea>. Keep dot-grid as a pinned parent, verify my new behavior independently and prepare my extension for sharing without publishing it yet.
+```
 
-The code change modifies excalidraw/excalidraw, which is licensed MIT; sharing it is subject to that licence (its text: [UPSTREAM-LICENSE](UPSTREAM-LICENSE)). 
+## Update or remove
 
----
-Made with ModJolt, Vibe Modding. _Don't rebuild it. Make it yours._ (This line may be removed.)
+Ask your agent to update excalidraw/excalidraw or remove this mod. An update carries the mod to the new release and checks it again; if it cannot be made green, your copy stays as it was. `apex undo` goes back one step. This covers the app's code only; data the app stored while the mod ran stays.
+
+## Credits and license
+
+- Upstream: [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw.git), MIT; its notice: [UPSTREAM-LICENSE](UPSTREAM-LICENSE). The code change is a modification of excalidraw/excalidraw and is shared under its licence.
+- This mod: Frankie
+- Independent mod, not endorsed by the excalidraw/excalidraw project. Made with ModJolt (this line may be removed; licence notices stay).

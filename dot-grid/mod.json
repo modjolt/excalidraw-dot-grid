@@ -1,9 +1,10 @@
 {
   "apexMod": 2,
   "minEngine": "0.1.0",
-  "madeWith": "0.3.0-rc.11",
+  "madeWith": "0.3.0-rc.13",
   "id": "dot-grid",
-  "title": "I want dot-grid paper instead of the grid lines, like a bullet journal: a…",
+  "title": "Dot grid for Excalidraw",
+  "author": "Frankie",
   "app": "excalidraw/excalidraw",
   "upstream": "https://github.com/excalidraw/excalidraw.git",
   "base": {
