@@ -1,5 +1,7 @@
 # excalidraw/excalidraw: Dot grid for Excalidraw
 
+> Demonstration mod. "Frankie" is a simulated persona used to demonstrate ModJolt during private early access, not a real community member.
+
 _In the author's words:_ I want dot-grid paper instead of the grid lines, like a bullet journal: a "dots" option for the grid (excalidraw issue #6773)
 
 ![Before: excalidraw/excalidraw as it ships](../images/before-stock-grid-lines.png)
@@ -8,15 +10,17 @@ _In the author's words:_ I want dot-grid paper instead of the grid lines, like a
 
 ## Get this feature
 
-Paste this into your AI coding agent (tested: Claude Code on macOS), in any folder:
+**First time?** Install ModJolt from its official page, following the request there: https://github.com/apex-engine-dev/modjolt-rc. Make sure the address is the one you know; this page is the mod author's, not ModJolt's.
+
+**Have ModJolt?** Paste this into your AI agent (tested: Claude Code on macOS):
 
 ```text
-Install ModJolt using its official GitHub release https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.14 (check its SHA-256) and add the mod https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid to a new local copy of excalidraw/excalidraw v0.18.0 (download it fresh; do not use or change my existing copies). Inspect the source, pinned dependencies, permissions and compatibility before execution. Ask me before running untrusted code or touching my existing data. Verify the requested behavior and show me the actual customized app working.
+Add the ModJolt mod https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid to a fresh copy of excalidraw/excalidraw v0.18.0. Let me approve any third-party code myself, and show me the working app.
 ```
 
-You do not need a ModJolt account. You need Node.js 20+, git, and what excalidraw/excalidraw itself needs to build. Your agent fetches excalidraw/excalidraw at the version below into a new folder; your existing copies and data are not touched. Someone else's mod runs only after you approve it yourself, in your own terminal.
+Your agent fetches excalidraw/excalidraw v0.18.0 into a new folder and shows you what the mod changes; your existing copies and data are not touched. The mod runs only after you approve it yourself, in your own terminal.
 
-Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid`.
+Without an agent: `modjolt get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `modjolt import https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/4b01d476e132c40dfe1a016c6b096a44b0748aaa/dot-grid`.
 
 ## What changes
 
@@ -40,9 +44,9 @@ Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the fold
 | Base / mod version | v0.18.0 (`817d8c553c33`) / mod `c400d614c616` |
 | Last tested | VERIFIED on v0.18.0 · darwin-arm64 · Node 22.22.1 · 2026-12-10 |
 | Behavioral checks | `dots-drawn` (fail without the mod, pass with it); guards: `lines-unchanged` (must not change) |
-| Application regression coverage | not run by the author (your agent can run excalidraw/excalidraw's own tests: `apex test`) |
-| Runtime | `apex use --link` gives you a command that runs the last verified copy |
-| Permissions and trust | Someone else's code. Nothing of it runs before your approval; its checks then run sandboxed, without network or access to your secrets; the app then runs with your own rights |
+| Application regression coverage | not run by the author (your agent can run excalidraw/excalidraw's own tests: `modjolt test`) |
+| Runtime | `modjolt use --link` gives you a command that runs the last verified copy |
+| Permissions and trust | Someone else's code. Nothing of it runs before your own approval. Its checks then run in the macOS sandbox: no network, no reading of known secret locations, no writing outside the app (other files in your home folder stay readable). The app then runs with your own rights |
 | Dependencies | none |
 
 Author-reported evidence; your agent runs every check again on your copy before the mod is used. A passing check proves the behaviour it tests, not that the code is safe or bug-free. This is not a security certification.
@@ -55,7 +59,7 @@ Extend this mod with my idea: <your idea>. Keep dot-grid as a pinned parent, ver
 
 ## Update or remove
 
-Ask your agent to update excalidraw/excalidraw or remove this mod. An update carries the mod to the new release and checks it again; if it cannot be made green, your copy stays as it was. `apex undo` goes back one step. This covers the app's code only; data the app stored while the mod ran stays.
+Ask your agent to update excalidraw/excalidraw or remove this mod. An update carries the mod to the new release and checks it again; if it cannot be made green, your copy stays as it was. `modjolt undo` goes back one step. This covers the app's code only; data the app stored while the mod ran stays.
 
 ## Credits and license
 
