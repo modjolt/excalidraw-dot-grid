@@ -13,12 +13,12 @@ _In the author's words:_
 Paste this into your AI coding agent (for example Claude Code), in any folder:
 
 ```text
-Install ModJolt from https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.11 (a pinned release; check its SHA-256), then add the mod at <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH> to excalidraw/excalidraw v0.18.0 and start the customised app for me. Show me what the mod touches before it runs.
+Install ModJolt from https://github.com/apex-engine-dev/modjolt-rc/releases/tag/v0.3.0-rc.11 (a pinned release; check its SHA-256), then add the mod at https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid to excalidraw/excalidraw v0.18.0 and start the customised app for me. Show me what the mod touches before it runs.
 ```
 
 Your agent fetches the app at the version below, shows what the mod changes, runs every check in isolation and starts your customised copy. Nothing else on your machine is changed.
 
-Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import <this folder's GitHub address, ideally pinned to a commit: https://github.com/OWNER/REPO/tree/COMMIT/PATH>`.
+Without an agent: `apex get excalidraw/excalidraw v0.18.0`, then inside the folder it prints: `apex import https://github.com/apex-engine-dev/frankie-excalidraw-mods-test/tree/3d1b7871e9ceceafb85b00e8d68b36185dd8cf0a/dot-grid`.
 
 ## Evidence
 
