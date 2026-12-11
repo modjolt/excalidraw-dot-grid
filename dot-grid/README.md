@@ -4,7 +4,15 @@ _In the author's words:_ I want dot-grid paper instead of the grid lines, like a
 
 ## Get this feature
 
-_No link to this mod has been added yet, so there is no request to paste. Its author adds one when they publish it (`modjolt export dot-grid --url <its GitHub address, pinned to a commit>`)._
+Paste this into your AI agent (tested: Claude Code on macOS). It works whether or not you have ModJolt yet:
+
+```text
+Give me excalidraw/excalidraw with the exact mod at https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.19 and, before installing, verify the release and the downloaded file with gh (gh release verify v0.3.0-rc.19 -R modjolt/modjolt, then gh release verify-asset v0.3.0-rc.19 <the file> -R modjolt/modjolt). Use a fresh copy of excalidraw/excalidraw v0.18.1. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+```
+
+Your agent fetches excalidraw/excalidraw v0.18.1 into a new folder; your existing copies and data are not touched. The mod runs only after you approve it yourself, in your own terminal. This page is the mod author's, not ModJolt's: ModJolt itself comes only from the release named above.
+
+Without an agent: `modjolt get excalidraw/excalidraw v0.18.1`, then inside the folder it prints: `modjolt import https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid`.
 
 ## What changes
 
