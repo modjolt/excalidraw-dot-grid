@@ -86,7 +86,7 @@ index 644949e7c8d69385dc1c0f1dc31982752756a790..af8fafb8a1d8d2de01943ec39de73cbf
    isBindingEnabled: { browser: false, export: false, server: false },
    defaultSidebarDockedPreference: {
 diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
-index dc6d287828118f7a88a448142ca2b71472738977..d897b93db633c164dfa41e6cf0655af6158969f9 100644
+index cf2ef3ca633e8153af7c450d4a7a9bc2ed1016d9..8b21fdaa731d0531b53c5525f5feeca3bbc03910 100644
 --- a/packages/excalidraw/components/App.tsx
 +++ b/packages/excalidraw/components/App.tsx
 @@ -26,6 +26,7 @@ import {
