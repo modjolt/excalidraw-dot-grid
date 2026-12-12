@@ -13,7 +13,7 @@ Dot-grid paper instead of grid lines in [Excalidraw](https://github.com/excalidr
 Paste this into Claude Code on your Mac:
 
 ```text
-Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.20 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 64455ca1e870259a9e712d7dffc61d7df013db0107168e02bdb2a0197c4ca804. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.22 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is 4dd61660256e919e789cad853c021c0e92ce16d665555fcb5ea0cc38c39a0a7f. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`); this page can change, the pinned files can't.
