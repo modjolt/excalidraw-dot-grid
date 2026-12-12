@@ -20,7 +20,7 @@ This link is pinned to one exact version (commit `fe5864ca9d29f920c2625f40c44d5e
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome, about 10 GB free, and about an hour the first time (measured on an external SSD) ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)). During private early access, `gh` must be signed in with git access (`gh auth setup-git`).
+- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, Google Chrome, about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** a visual grid in your own local copy of Excalidraw, switched from Excalidraw's right-click menu. It doesn't change snapping or exports, and it isn't a change to excalidraw.com. The upstream proposal for the same idea is [excalidraw#9893](https://github.com/excalidraw/excalidraw/pull/9893); if Excalidraw ships it, use the built-in option.
