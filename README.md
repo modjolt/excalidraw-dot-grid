@@ -29,6 +29,6 @@ This link is pinned to one exact version (commit `fe5864ca9d29f920c2625f40c44d5e
 
 **[What it changes, its checks and evidence →](dot-grid/README.md)** · Problems with this mod: open an issue here (no tokens, private files or personal drawings). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
-Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence ([UPSTREAM-LICENSE](dot-grid/UPSTREAM-LICENSE)).
+Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Excalidraw project; the code change follows Excalidraw's MIT licence; this repository's own files (checks, docs) are MIT too ([LICENSE](LICENSE)) ([UPSTREAM-LICENSE](dot-grid/UPSTREAM-LICENSE)).
 
 Want isometric paper too? [The isometric grid mod](https://github.com/modjolt/excalidraw-isometric-grid) builds on this one.
