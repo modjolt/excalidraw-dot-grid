@@ -10,17 +10,26 @@ Dot-grid paper instead of grid lines in [Excalidraw](https://github.com/excalidr
 
 ## Try this mod
 
-Paste this into Claude Code on your Mac:
+**Where it works** (ModJolt 0.4.0-rc.1, adding this mod as someone else's code):
+
+| System | This mod | How we know |
+|---|---|---|
+| macOS (Apple silicon) | Not supported in 0.4.0-rc.1 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
+| Linux | Verified | In a Debian 13 virtual machine by the maintainers: not on real hardware, not in a desktop session. |
+
+Build notes: Node.js 22. Yarn via Corepack. Builds the app before its checks.
+
+For Linux: paste this into Claude Code on a Linux machine. It was verified in the maintainers' Debian 13 virtual machine only, never on real hardware. On a Mac it stops after your approval (see above).
 
 ```text
-Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.3.0-rc.23 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is d61b5f0a4ea73868d3a0e43f57cf1e1f7023357aa31bf9c51152476cabd07a4c. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
+Give me Excalidraw with this exact mod: https://github.com/modjolt/excalidraw-dot-grid/tree/fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3/dot-grid and nothing else. If ModJolt is not installed, get it only from its official release https://github.com/modjolt/modjolt/releases/tag/v0.4.0-rc.1 and, before installing, verify the release and asset attestations with gh and check that the archive's SHA-256 is ce634a1ccf8fe24f611f7719ccd7f0e2aaa92688e7106f193592376042c61cb3. Use a fresh copy of the Excalidraw version the mod names. Show me what the mods change and stop for my own approval before any third-party code runs. Then open the working app. Stop if any verification fails.
 ```
 
 This link is pinned to one exact version (commit `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`); this page can change, the pinned files can't.
 
 **Before you paste it:**
 - Check that the ModJolt link in it really is `github.com/modjolt/modjolt`. An attestation shows the file came from that release; it doesn't make the code safe.
-- It needs Claude Code on an Apple-silicon Mac, Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), Google Chrome, about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
+- It needs Claude Code on macOS (Apple silicon) or Linux ([see PLATFORMS](https://github.com/modjolt/modjolt/blob/main/docs/PLATFORMS.md)), Node.js 22, git, the GitHub CLI (`gh`) signed in to any GitHub account (to verify the release), on Linux also bubblewrap and Chromium from the distribution (not a snap), and about 10 GB free ([full list](https://github.com/modjolt/modjolt/blob/main/docs/QUICKSTART.md)).
 - Use a test setup: the customised app runs with your own rights, and undo restores code, not data.
 
 **What it does and doesn't do:** a visual grid in your own local copy of Excalidraw, switched from Excalidraw's right-click menu. It doesn't change snapping or exports, and it isn't a change to excalidraw.com. The upstream proposal for the same idea is [excalidraw#9893](https://github.com/excalidraw/excalidraw/pull/9893); if Excalidraw ships it, use the built-in option.
