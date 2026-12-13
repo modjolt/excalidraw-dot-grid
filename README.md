@@ -35,6 +35,6 @@ Want isometric paper too? [The isometric grid mod](https://github.com/modjolt/ex
 
 ---
 
-**This is a ModJolt mod:** one feature for your own copy of Excalidraw, with the checks that show it works and the exact version it was built on. [ModJolt](https://github.com/modjolt/modjolt) turns the changes your AI coding agent makes into reusable mods you can combine, share and keep working after updates.
+**This is a ModJolt mod:** one feature for your own copy of Excalidraw, with the checks that show it works and the exact version it was built on. [ModJolt](https://github.com/modjolt/modjolt) brings game-style modding to the open-source apps you use every day, powered by AI: create features, install and combine other people's mods, share your own, and keep them working as the app evolves.
 
 **[More mods in the catalog →](https://github.com/modjolt/modjolt#the-catalog)** · **[Make your own →](https://github.com/modjolt/modjolt#what-would-you-change)** · *Make the feature. Keep the change.*
