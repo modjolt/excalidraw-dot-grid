@@ -15,6 +15,8 @@
 
 Dot-grid paper instead of grid lines in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**, switchable from Excalidraw's own menu.
 
+**Asked for in** [excalidraw #6773](https://github.com/excalidraw/excalidraw/issues/6773) ([our answer](https://github.com/excalidraw/excalidraw/issues/6773#issuecomment-7650276803)).
+
 ## Install
 
 **1.** Once, in Claude Code:
