@@ -5,7 +5,7 @@
 
 **Official ModJolt demonstration.** Not a community mod. Not endorsed by the Excalidraw project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. The checks ran in a Debian virtual machine, not on hardware.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
 
 | Excalidraw as it ships | With this mod |
 |---|---|
@@ -44,7 +44,7 @@ A visual grid in your own local copy of Excalidraw, switched from Excalidraw's r
 | | Application runtime | Check record |
 |---|---|---|
 | macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. See Linux. |
-| Linux | The app runs on Linux. | Debian 13 virtual machine, not hardware. Date not recorded. Code: Excalidraw v0.18.1, mod tree `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. Evidence: `images/before-stock-grid-lines.png` in that tree. `images/after-dot-grid.png` on this page is not in that tree. Checks: `dots-drawn` and `lines-unchanged`. |
+| Linux | The app runs on Linux. | Debian 13 virtual machine. Code: Excalidraw v0.18.1, mod tree `fe5864ca9d29f920c2625f40c44d5ecaeb20b1f3`. Evidence: `images/before-stock-grid-lines.png` in that tree. `images/after-dot-grid.png` on this page is not in that tree. Checks: `dots-drawn` and `lines-unchanged`. |
 
 Checked with Node.js 22. Yarn via Corepack. Builds the app before its checks.
 
