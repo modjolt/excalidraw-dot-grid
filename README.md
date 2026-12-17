@@ -5,8 +5,6 @@
 
 **Official ModJolt demonstration.** Not a community mod. Not endorsed by the Excalidraw project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
-
 | Excalidraw as it ships | With this mod |
 |---|---|
 | ![Excalidraw's standard grid lines behind an isometric box sketch](images/before-stock-grid-lines.png) | ![The same sketch on dot-grid paper](images/after-dot-grid.png) |
@@ -18,6 +16,8 @@ Dot-grid paper instead of grid lines in [Excalidraw](https://github.com/excalidr
 **Asked for in** [excalidraw #6773](https://github.com/excalidraw/excalidraw/issues/6773) ([our answer](https://github.com/excalidraw/excalidraw/issues/6773#issuecomment-7650276803)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. It also runs on Linux. Checked on Debian, in a virtual machine.
 
 **1.** Once, in Claude Code:
 
