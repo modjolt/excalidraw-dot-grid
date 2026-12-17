@@ -11,6 +11,8 @@
 |---|---|
 | ![Excalidraw's standard grid lines behind an isometric box sketch](images/before-stock-grid-lines.png) | ![The same sketch on dot-grid paper](images/after-dot-grid.png) |
 
+**Try it now, nothing to install:** download [`excalidraw-5-mods.html`](https://github.com/modjolt/modjolt/releases/download/most-wanted-demo-1/excalidraw-5-mods.html) (8 MB) and open it in your browser. It is Excalidraw 0.18.1 with this mod and four others, and it works offline.
+
 Dot-grid paper instead of grid lines in [Excalidraw](https://github.com/excalidraw/excalidraw) **0.18.1**, switchable from Excalidraw's own menu.
 
 ## Install
